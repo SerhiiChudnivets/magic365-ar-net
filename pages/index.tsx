@@ -5,6 +5,40 @@ import { getImageSize, ImageSize } from '../templates/imageSize'
 import {array} from "prop-types";
 
 /**
+ * Внутрішні посилання в контенті (поле content з Постмаксу) → просте <a href="/шлях/">текст</a>.
+ * Внутрішнє = відносний шлях ("/games/", "#anchor") або повний URL на домен сайту
+ * ("https://site.com/games/" → "/games/"). Прибираються target, rel, class та інші атрибути.
+ * Посилання на інші сайти лишаються без змін.
+ */
+function cleanInternalLinks(html: string, siteUrl?: string): string {
+  if (!html || !/<a\b/i.test(html)) return html
+  const host = String(siteUrl || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/^www\./i, '')
+    .replace(/[/?#].*$/, '')
+    .toLowerCase()
+
+  return html.replace(/<a\b([^>]*)>/gi, (tag, attrs: string) => {
+    const hrefMatch = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)
+    if (!hrefMatch) return tag
+    const href = (hrefMatch[1] ?? hrefMatch[2] ?? hrefMatch[3] ?? '').trim()
+
+    let path: string | null = null
+    if (/^\/(?!\/)/.test(href) || href.startsWith('#')) {
+      path = href
+    } else if (host) {
+      const abs = href.match(/^(?:https?:)?\/\/([^/?#]+)(.*)$/i)
+      const linkHost = abs ? abs[1].toLowerCase().replace(/^www\./, '').replace(/:\d+$/, '') : ''
+      if (abs && linkHost === host) path = abs[2] || '/'
+    }
+    if (path === null) return tag // посилання на інший сайт — без змін
+    if (!path.startsWith('/') && !path.startsWith('#')) path = `/${path}`
+    return `<a href="${path.replace(/"/g, '&quot;')}">`
+  })
+}
+
+/**
  * Ділить HTML-контент (поле content з Постмаксу) на <section> по H2:
  * кожен H2 верхнього рівня + усе до наступного H2 → <section>. Контент до першого H2 лишається як є.
  * H2, вкладені в інші блоки, не чіпаються. <section> без стилів — візуально нічого не змінюється.
@@ -718,6 +752,12 @@ const styles = `
 
   .content-wrapper a:hover {
     opacity: 0.8;
+  }
+
+  /* Внутрішня перелінковка — кольором заголовків */
+  .content-wrapper a[href^="/"],
+  .content-wrapper a[href^="#"] {
+    color: var(--primary);
   }
 
   .content-wrapper img {
@@ -1801,7 +1841,7 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
         {processedContent && (
           <section className="content-section">
             <div className="container">
-              <div className="content-wrapper" dangerouslySetInnerHTML={{ __html: wrapH2Sections(processedContent) }} />
+              <div className="content-wrapper" dangerouslySetInnerHTML={{ __html: wrapH2Sections(cleanInternalLinks(processedContent, data.url || data.name)) }} />
             </div>
           </section>
         )}
