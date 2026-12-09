@@ -24,14 +24,14 @@
       "heroBadge": "Magic365 Casino – Casino online y apuestas en Argentina",
       "ctaText": "Jugar",
       "tagline": "375% + 250 Giros Gratis",
-      "heroImage": "",
+      "heroImage": "/uploads/magic365-casino-baner.webp",
       "template": "homepage",
       "isHomepage": false,
       "order": 0,
       "lang": "es-AR",
       "faqTitle": "Preguntas Frecuentes sobre Magic365",
       "popupText": "375% + 250 Giros Gratis",
-      "popupLogo": "",
+      "popupLogo": "/uploads/magic365-casino-logo.svg",
       "sections": null,
       "slots": [
         {
@@ -94,8 +94,10 @@
       "globalSlotSet": null,
       "globalReviewSet": null,
       "popup_text": "375% + 250 Giros Gratis",
+      "popup_logo": "/uploads/magic365-casino-logo.svg",
       "hero_title": "Magic 365 Casino Argentina: Casino y Apuestas Online",
       "hero_subtitle": "GIRÁ, APOSTÁ Y GANÁ EN PESOS",
+      "hero_image": "/uploads/magic365-casino-baner.webp",
       "seo_title": "Magic 365 Casino Argentina – 375% + 250 Giros Gratis",
       "seo_description": "Magic365 Casino en Argentina: pack de bienvenida 375% + 250 FS, hasta 28.000 ARS por la app, slots, casino en vivo y apuestas deportivas. Licencia Curaçao.",
       "html_head": "<link rel=\"canonical\" href=\"https://magic365-ar.net/es-ar/\" />\n<link rel=\"alternate\" hreflang=\"es\" href=\"https://magic365-ar.net/\" />\n<link rel=\"alternate\" hreflang=\"es-AR\" href=\"https://magic365-ar.net/es-ar/\" />",
@@ -178,9 +180,15 @@
   "color_highlight_text": "#19CC61",
   "color_main_btn_text": "#FFFFFF",
   "cta_background": "#19CC61",
-  "logo": null,
-  "popup_logo": null,
-  "main_background_img": null,
+  "logo": {
+    "url": "/uploads/magic365-casino-logo.svg"
+  },
+  "popup_logo": {
+    "url": "/uploads/magic365-casino-logo.svg"
+  },
+  "main_background_img": {
+    "url": "/uploads/magic365-casino-baner.webp"
+  },
   "header_menu": [
     {
       "link": "/play/",
@@ -355,8 +363,8 @@
     }
   ],
   "url": "magic365-ar.net",
-  "_generated_at": "2026-12-09T00:15:50.097Z",
+  "_generated_at": "2026-12-09T00:24:46.132Z",
   "_version": "1.0.0",
-  "_last_deploy": "2026-12-09T00:15:50.776Z",
-  "_deploy_trigger": "1xt2s"
+  "_last_deploy": "2026-12-09T00:24:46.748Z",
+  "_deploy_trigger": "uk8aoo"
 }
