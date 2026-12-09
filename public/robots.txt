@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /trackback/
 Disallow: /play/*
 
-Sitemap: https://atefiacasinos.pl/sitemap.xml
+Sitemap: https://magic365-ar.net/sitemap.xml
